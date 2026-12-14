@@ -46,7 +46,10 @@ export function schemaHairSalon(terra, servicios, urlSitio) {
     address: direccionSchema(terra),
     areaServed: terra.direccion.ciudad,
     openingHoursSpecification: horarioSchema(terra),
-    sameAs: [`https://instagram.com/${terra.instagram.replace("@", "")}`],
+    sameAs: [
+      `https://instagram.com/${terra.instagram.replace("@", "")}`,
+      "https://www.facebook.com/100085591222495",
+    ],
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "Tratamientos capilares",

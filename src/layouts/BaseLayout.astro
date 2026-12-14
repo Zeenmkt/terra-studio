@@ -35,8 +35,34 @@ const urlImagen = new URL(imagen, Astro.site);
 
     <slot name="schema" />
 
+    <!-- Search Console (cuenta de Zeen). No borrar: si se quita, la propiedad pierde la verificación. -->
+    <meta name="google-site-verification" content="CXk6VXrhG3wlDfDJRLDDM_6Z0sKuTSexwpyHwoXsZXg" />
+
     <script is:inline>
       document.documentElement.classList.add("js");
+    </script>
+
+    <!--
+      Google Analytics 4: cuenta «Terra Studio» 420430200, propiedad 569647279.
+      Solo mide en el dominio de producción (ni localhost ni borradores de Netlify),
+      para no ensuciar los datos. Si cambia el dominio, se actualiza solo desde astro.config.
+    -->
+    <script is:inline define:vars={{ hostProduccion: Astro.site?.hostname }}>
+      if (location.hostname === hostProduccion) {
+        var s = document.createElement("script");
+        s.async = true;
+        s.src = "https://www.googletagmanager.com/gtag/js?id=G-7R27SBYMCP";
+        document.head.appendChild(s);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { dataLayer.push(arguments); };
+        gtag("js", new Date());
+        gtag("config", "G-7R27SBYMCP");
+        // Evento clave: cualquier clic a WhatsApp (botón flotante, calculador, landings).
+        document.addEventListener("click", function (e) {
+          var a = e.target.closest && e.target.closest('a[href*="wa.me"], a[href*="api.whatsapp.com"]');
+          if (a) gtag("event", "whatsapp_click", { link_url: a.href, page_path: location.pathname, transport_type: "beacon" });
+        });
+      }
     </script>
   </head>
   <body>
